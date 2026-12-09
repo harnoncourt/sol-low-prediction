@@ -12,6 +12,8 @@ OUTPUT_PATH = Path("/output/entry.txt")
 
 
 def main() -> None:
+    if not LINE or len(LINE) > 180:
+        raise SystemExit("entry line must be 1-180 characters")
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(LINE, encoding="utf-8")
 
